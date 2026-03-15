@@ -1,4 +1,3 @@
-text
 # GigShield 🛡️
 
 **AI-Powered Parametric Income Insurance**  
