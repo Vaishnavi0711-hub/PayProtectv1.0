@@ -264,5 +264,5 @@ gigshield/
 
 ---
 
-#TEAM : Risk Rangers
+TEAM : Risk Rangers
 ---
