@@ -1,310 +1,279 @@
-## GigShield 🛡️
 
-## AI-Powered Parametric Income Insurance for Gig Delivery Workers
-📌 Overview
+# GigShield 🛡️
 
-GigShield is an AI-powered parametric micro-insurance platform designed to protect gig economy delivery workers from sudden income loss caused by environmental disruptions and platform outages.
+**AI-Powered Parametric Income Insurance Web App**  
+*For India's 1.2 Crore Q-Commerce Delivery Partners*
 
-Delivery partners working for quick-commerce platforms such as Blinkit and Zepto often face unpredictable income due to rain, extreme heat, pollution, or temporary service outages.
+[![Phase 1](https://img.shields.io/badge/Phase%201-✅%20COMPLETE-brightgreen)]()
 
-GigShield addresses this gap by providing affordable weekly insurance with automatic payouts triggered by real-time environmental and operational data.
+</div>
 
-Unlike traditional insurance systems that require manual claim submissions and verification, GigShield uses parametric triggers and AI models to automatically calculate risk and release compensation within minutes.
+---
 
-🚨 Problem Statement
+## 🎯 **Executive Summary**
 
-India’s gig economy employs over 12 million delivery workers, many of whom rely on daily order volume for their primary income.
+**Problem:** 1.2 crore gig workers lose **20-30% monthly income** (₹700-900/day) to external disruptions like heavy rain, AQI crises, platform outages, and curfews. **No insurance covers lost wages**.
 
-However, multiple factors frequently disrupt their earning potential:
+**Solution:** **GigShield Web App** delivers **parametric income insurance**:
+- **₹45/week** → **70% income replacement**
+- **Zero paperwork** → **15-minute UPI payouts** 
+- **Responsive web app** → **Hindi/Telugu support**
+- **AI-powered** → **WhatsApp notifications**
 
-Risk Factor	Impact on Workers
-Heavy rainfall	Reduced delivery demand
-Extreme heat	Health risks and shorter working hours
-Poor air quality	Unsafe working conditions
-Platform outages	Sudden loss of orders
-Curfews / restrictions	Inability to work
+---
 
-Despite these risks, there is currently no insurance product that protects gig workers from income loss due to such disruptions.
+## 👤 **Primary Persona: Raju (26)**
 
-GigShield aims to fill this gap with a data-driven, automated insurance platform designed specifically for gig workers.
+| **Attribute** | **Details** |
+|---------------|-------------|
+| **Role** | Blinkit Delivery Partner, Hyderabad |
+| **Routine** | 10-14 hrs/day, 6 days/week |
+| **Earnings** | ₹18K-24K/month (**₹102/hr avg**) |
+| **Payment** | **Weekly** every Monday |
+| **Tech** | Android + **WhatsApp** (Hindi) |
+| **Risk** | Rain = **₹357 lost** per rainy afternoon |
 
-💡 Proposed Solution
+**Raju's Reality:** Heavy rain Tuesday = waits 3.5hrs at dark store = **₹0 earned** = **no recourse**.
 
-GigShield provides low-cost weekly insurance coverage to delivery partners.
+---
 
-Key features include:
+## 📋 **Persona-Based Scenarios**
 
-• AI-driven premium calculation
-• Real-time monitoring of environmental and platform conditions
-• Automatic payout when trigger conditions are met
-• Mobile-first onboarding through messaging platforms
-• Analytics dashboard for administrators
+### **Scenario 1: Heavy Rain (Most Common)**
+📅 Tuesday 4PM | IMD: 58mm/hr rainfall
+🏪 Raju waits 3.5hrs → ₹357 lost income
+⚡ GigShield → Zone Trust Score: 84/100
+💰 ₹238 auto-credited to UPI (12 mins)
+📱 Web dashboard: "Rain payout completed ✅"
 
-The system ensures that workers receive rapid financial assistance without complex claims processes.
 
-👤 User Persona
-Delivery Partner Profile
 
-Name: Raju Kumar
-Age: 26
-Occupation: Delivery Partner
-Platform: Blinkit
-Location: Hyderabad
+### **Scenario 2: Platform Blackout (Unique)**
+📅 Sunday 8PM peak | Blinkit app crashes 2.5hrs
 
-Attribute	Details
-Average working hours	10–14 hours/day
-Average earnings	₹100–₹120 per hour
-Weekly payout cycle	Monday
-Device	Low-end Android smartphone
-Digital literacy	Basic smartphone usage
-Example Scenario
+📍 GPS confirms Raju at dark store
 
-During a heavy rainfall event:
+⚡ GigShield → Standby: ₹40/hr × 2.5hrs = ₹100
 
-Expected daily earnings: ₹500
-Actual earnings: ₹150
+WORLD FIRST: App outage insurance
 
-Loss incurred:
 
-₹350
+---
 
-GigShield compensates 70% of income loss.
+## 🔄 **Web App Workflow**
 
-Payout = ₹350 × 0.70
-Payout = ₹245
+1️⃣ SIGNUP (45 seconds)
+gigshield.in → Aadhaar OTP → Platform ID → UPI → Active
 
-The worker receives ₹245 instantly via UPI.
+2️⃣ WEEKLY CYCLE
+Mon 6AM: ₹45 UPI auto-debit
+Dashboard shows: "₹340 protected this week"
 
-🔄 System Workflow
-1️⃣ Worker Registration
+3️⃣ REAL-TIME MONITORING
+Live zone map → My coverage status → Payout history
 
-Delivery partners enroll through WhatsApp chatbot or web form.
+4️⃣ INSTANT PAYOUTS
+Disruption → ZTS>70 → EarningsDNA calc → UPI transfer
 
-Registration requires:
 
-Name
 
-City
+---
 
-Platform
+## 💰 **Weekly Premium Model**
 
-Average working hours
+**Aligned to Monday gig payment cycles via Razorpay UPI Autopay**
 
-Payment details
+Premium = ₹25_base × Zone × Season × History × Activity
 
-2️⃣ Weekly Premium Collection
+Zone Risk: Delhi=1.4 | Bengaluru=1.1 | Hyderabad=1.2
+Season Risk: Monsoon=1.3 | Summer=1.2 | Winter=1.0
+History: No claims=0.9 | Frequent=1.2
+Activity: 6+days/wk=0.95
 
-Premium payments are processed through Razorpay using UPI autopay.
 
-Typical weekly premium range:
 
-₹19 – ₹95
-3️⃣ Real-Time Trigger Monitoring
+| **Plan** | **₹/Week** | **Covers** | **Max Payout/Day** |
+|----------|------------|------------|--------------------|
+| **Basic** | **₹19-35** | Rain+Flood | **₹500** |
+| **Standard** | **₹35-60** | **Rain+Heat+AQI** | **₹800** |
+| **Premium** | **₹60-95** | **All+Curfew+App** | **₹1,200** |
 
-GigShield continuously monitors multiple external data sources.
+**Payout Formula:** `EarningsDNA × 70% × DisruptionHours/8`
 
-Weather data:
+---
 
-India Meteorological Department
+## 🎯 **Parametric Triggers (6 Defined)**
 
-Air quality data:
+| **Trigger** | **Data Source** | **Threshold** | **Duration** |
+|-------------|-----------------|---------------|--------------|
+| **🌧️ Heavy Rain** | IMD API | **>50mm/hr** | **≥45min** |
+| **🔥 Heatwave** | IMD API | **>43°C** | **≥2hrs** |
+| **😷 AQI Hazard** | CPCB API | **AQI>300** | **≥3hrs** |
+| **🚨 Curfew** | Govt Alerts | Section 144 | Any duration |
+| **📱 App Outage** | Platform API | **Orders<5%** | **≥1.5hr peak** |
+| **🌊 Waterlogging** | Maps API | **Roads>60% blocked** | **≥1hr** |
 
-Central Pollution Control Board
+### **Zone Trust Score (ZTS) Anti-Fraud**
+ZTS = 25%IMD + 20%AQI + 30%Platform + 15%Traffic + 10%Alerts
 
-Platform activity indicators such as order volume are also analyzed.
+70 = Instant payout | 40-70 = 2hr verification | <40 = No payout
 
-4️⃣ Automatic Payout
 
-If predefined conditions are satisfied:
 
-Income loss is estimated
+---
 
-Payout amount is calculated
+## 🌐 **Web App Platform Decision**
 
-Funds are transferred instantly via UPI
+| **Component** | **Technology** | **Rationale** |
+|---------------|----------------|---------------|
+| **Partner UI** | **React + Tailwind** | Mobile-first, PWA-capable, offline-first |
+| **Admin UI** | **React Dashboard** | Live maps, analytics, fraud monitoring |
+| **Backend** | **Node.js + Express** | Real-time APIs, webhook handling |
+| **Database** | **MySQL + Redis** | Policies, claims, real-time cache |
 
-Typical payout time:
+**Why Web App (Not Native):**
+-  Zero app store friction
+-  Works on 2GB RAM phones  
+-  Instant updates, no app review
+-  PWA = app-like experience
+-  Hindi/Telugu localization
 
-< 15 minutes
-💰 Weekly Premium Model
+---
 
-GigShield uses a risk-based premium calculation model.
+##  **AI/ML Integration (4 Core Models)**
 
-The weekly premium is determined using the following formula:
+| **Model** | **Purpose** | **Algorithm** | **Input → Output** |
+|-----------|-------------|---------------|-------------------|
+| **1. Premium Calculator** | Dynamic pricing | **XGBoost** | Zone+Weather → **₹45/wk** |
+| **2. Earnings DNA** | Personalized payouts | Time-series | 8wks data → **₹340/slot** |
+| **3. Zone Trust Score** | Trigger validation | Multi-signal | 5 APIs → **ZTS 84/100** |
+| **4. Fraud Detection** | Anomaly prevention | **Isolation Forest** | Claims → **FraudScore 0.3** |
 
-Weekly Premium =
-Base Premium × Zone Risk × Seasonal Risk × Activity Score
-Factors Explained
-Factor	Description
-Base Premium	Minimum insurance cost
-Zone Risk	Weather risk level of city
-Seasonal Risk	Increased risk during monsoon/summer
-Activity Score	Worker’s delivery frequency
-Example Calculation
-Base Premium = ₹25
-Zone Risk = 1.3
-Season Risk = 1.4
-Activity Score = 1.1
-Weekly Premium = 25 × 1.3 × 1.4 × 1.1
-Weekly Premium ≈ ₹50
+---
 
-This ensures affordable pricing while maintaining sustainability of the insurance pool.
+## 🏗 System Architecture
 
-⚡ Parametric Trigger Model
+| **Layer** | **Technology Stack** | **Purpose** |
+|-----------|----------------------|-------------|
+| **Partner Web App** | React 18 + Tailwind CSS | Worker onboarding and insurance management |
+| | Progressive Web App (PWA) | Works on low-end Android devices with offline support |
+| | Multilingual Interface | Accessible for diverse gig workers |
+| **Admin Dashboard** | React 18 + Recharts | Real-time analytics and monitoring |
+| | Zone Heatmap Visualization | Track trigger events and payouts geographically |
+| **Backend API** | Node.js + Express | Core application logic and API services |
+| | Socket.io | Real-time trigger alerts and monitoring |
+| **AI/ML Engine** | Python + Flask | Model serving and prediction APIs |
+| | XGBoost | Premium prediction model |
+| | Isolation Forest | Fraud detection |
+| **Data Sources** | IMD Weather API | Rainfall and temperature monitoring |
+| | CPCB AQI API | Air quality monitoring |
+| **Database** | MySQL 8 | Partner data, triggers, and payouts |
+| | Redis 7 | Real-time caching and event processing |
+| **Payments** | Razorpay UPI Autopay | Automated weekly premium collection |
+| **Infrastructure** | AWS S3 | Data storage and logs |
+| | fly.io | Deployment
 
-GigShield uses parametric insurance triggers, which means payouts are automatically activated when specific measurable conditions occur.
 
-This removes the need for manual claims and accelerates compensation.
 
-Trigger Type	Condition	Duration
-Rainfall	>50 mm/hour	45 minutes
-Heatwave	Temperature >43°C	2 hours
-Air Pollution	AQI >300	3 hours
-Platform Outage	Orders <5% of normal volume	90 minutes
 
-Once these conditions are verified using trusted data sources, the payout system is triggered automatically.
+---
 
-🤖 AI / Machine Learning Integration
 
-GigShield integrates multiple machine learning components to optimize pricing, risk detection, and fraud prevention.
 
-1️⃣ Premium Prediction Model
 
-Algorithm:
+---
 
-XGBoost
+##  **5 Differentiating Innovations**
 
-Purpose:
+1. **📱 Platform Outage Insurance** — **World-first** coverage for app crashes
+2. **🧬 Earnings DNA Profiling** — Personalized payouts (not flat averages)
+3. **🗺️ Zone Trust Score** — Multi-API validation prevents false positives
+4. **🌐 PWA Web App** — Zero friction, works offline on low-end phones
+5. **📊 Weekly Value Visibility** — Forecast cards build trust even non-claim weeks
 
-Predict optimal weekly premium based on worker activity and environmental risk factors.
+---
 
-2️⃣ Earnings DNA Model
+##  **Financial Model (Conservative Year 1)**
 
-Creates a personalized earnings profile for each worker.
+Addressable Market: 1.2 crore gig workers
+Phase 1 Target: 50,000 partners (0.4% penetration)
 
-Inputs include:
+REVENUE: 50K × ₹45/wk × 52wks = ₹11.7 Crore
+EXPECTED CLAIMS: 18 disruption days × ₹400 avg × 50K = ₹3.6 Crore
+LOSS RATIO: 65% (industry healthy benchmark for parametric)
 
-Historical earnings
+Scale Potential: 500K partners = ₹117 Crore ARR
 
-Working hours
 
-Order density
 
-City demand patterns
+---
 
-Used to calculate expected income and payout value.
+##  **Regulatory Compliance & Precedents**
 
-3️⃣ Zone Trust Score (ZTS)
+ IRDAI Sandbox (2019, 2024) explicitly permits parametric products
+ 
+ Digit Insurance precedent: AQI parametric payouts (Delhi 2025-26)
+ 
+ SEWA Heat Insurance (Rajasthan): IMD temperature triggers working
+ 
+ Nagaland State: Parametric rain insurance successfully deployed
+ 
+Rajasthan Gig Workers Act (2023): Platform insurance mandates
 
-A validation model that confirms trigger authenticity using multiple data signals.
 
-Inputs:
 
-Weather reports
+---
 
-Worker density
+## 📁 **Repository Structure**
 
-Order drop analytics
+gigshield/
 
-4️⃣ Fraud Detection
+├── 📄 README.md ← Phase 1 deliverable
 
-Algorithm:
+├── 📁 docs/
 
-Isolation Forest
+│ ├── presentation.html ← 22-slide deck
 
-Detects suspicious behaviors such as:
+│ └── background-slides.html ← Video presentation slides
 
-Fake trigger attempts
+├── 📁 data/ ← Research datasets
 
-Manipulated activity data
+│ ├── partners.csv ← 500 mock partners
 
-Duplicate insurance claims
+│ ├── earnings_history.csv ← 28K earnings rows
 
-📱 Platform Architecture
+│ └── disruption_events.csv ← 200 trigger events
 
-GigShield follows a hybrid architecture combining mobile accessibility and web analytics.
+├── 📁 prototype/
 
-Worker Interface
 
-Primary interface:
+│ ├── backend/ ← Working Node.js API
+│ │ ├── package.json
 
-WhatsApp
+│ │ └── server.js
+│ └── frontend/ ← React PWA preview
 
-Reasons:
+│ └── index.html
 
-• Works on low-end smartphones
-• No app installation required
-• High user familiarity
-• Fast onboarding
+├── 📁 api-docs/ ← Integration specs
 
-Admin Interface
+└── 📄 LICENSE ← MIT License
 
-Admin dashboard built using React.
 
-Features include:
 
-• Worker enrollment analytics
-• Real-time trigger monitoring
-• Risk heat maps
-• Payout management
-• Fraud alerts
 
-🛠 Technology Stack
-Layer	Technology
-Frontend	React
-Backend	Node.js + Express
-Database	MySQL
-AI Models	Python (Scikit-Learn, XGBoost)
-Messaging	WhatsApp Cloud API
-Payments	Razorpay
-Deployment	Cloud Infrastructure
-📂 Repository Structure
-GigShield
-│
-├── docs
-│   └── presentation.html
-│
-├── data
-│   ├── partners.csv
-│   └── triggers.csv
-│
-├── prototype
-│   └── backend
-│       ├── server.js
-│       └── package.json
-│
-├── api-docs
-│   └── endpoints.md
-│
-└── README.md
-📊 Sample Data
-Partners Dataset
-partner_id,name,platform,city,zone,plan_tier,premium
-P001,Raju Kumar,Blinkit,Hyderabad,Kondapur,Standard,45
-P002,Priya Sharma,Zepto,Bengaluru,Koramangala,Standard,52
-P003,Amit Singh,Blinkit,Delhi,Noida,Premium,78
-P004,Suresh Reddy,Zepto,Hyderabad,Gachibowli,Basic,28
-Trigger Events Dataset
-date,zone,type,intensity,zts,payouts_triggered
-2026-03-10,Kondapur,rain,58mm,84,127
-2026-03-11,Koramangala,aqi,310,91,89
-📈 Financial Projection
+---
 
-Assuming 50,000 enrolled delivery partners:
 
-Metric	Value
-Average weekly premium	₹45
-Annual revenue	₹11.7 Crore
-Expected payout ratio	65%
 
-This ensures financial sustainability while maintaining affordable coverage.
+<div align="center">
 
-🚀 Key Innovations
+## 🎯 **GigShield: Because Raju can't control the weather...**
 
-GigShield introduces several unique features:
+**...but his weekly income deserves protection.**
 
-• First income insurance designed specifically for gig delivery workers
-• Parametric trigger-based payouts for rapid compensation
-• AI-driven premium pricing
-• Earnings DNA personalization model
-• Zone Trust Score for trigger validation
+
+
+</div>
+
+---
