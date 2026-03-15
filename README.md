@@ -264,16 +264,5 @@ gigshield/
 
 ---
 
-
-
-<div align="center">
-
-## 🎯 **GigShield: Because Raju can't control the weather...**
-
-**...but his weekly income deserves protection.**
-
-
-
-</div>
-
+#TEAM : Risk Rangers
 ---
