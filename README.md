@@ -4,7 +4,6 @@
 *For Zepto & Blinkit Delivery Partners*
 
 [![Phase 1](https://img.shields.io/badge/Phase%201-✅%20COMPLETE-brightgreen)](https://github.com/yourusername/gigshield)
-[![Hackathon](https://img.shields.io/badge/Hackathon-Ready-38bdf8)](https://github.com/yourusername/gigshield)
 
 ---
 
