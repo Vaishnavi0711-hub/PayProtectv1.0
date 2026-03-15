@@ -1,5 +1,6 @@
-GigShield 🛡️
-AI-Powered Parametric Income Insurance for Gig Delivery Workers
+## GigShield 🛡️
+
+## AI-Powered Parametric Income Insurance for Gig Delivery Workers
 📌 Overview
 
 GigShield is an AI-powered parametric micro-insurance platform designed to protect gig economy delivery workers from sudden income loss caused by environmental disruptions and platform outages.
