@@ -2,7 +2,7 @@
 # GigShield 🛡️
 
 **AI-Powered Parametric Income Insurance Web App**  
-*For India's 1.2 Crore Q-Commerce Delivery Partners*
+
 
 [![Phase 1](https://img.shields.io/badge/Phase%201-✅%20COMPLETE-brightgreen)]()
 
