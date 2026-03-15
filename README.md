@@ -21,7 +21,7 @@ Daily: 10-14hrs | ₹102/hr | Weekly Pay Mondays
 Risks: Rain(₹700 loss), AQI, App crashes
 Tech: WhatsApp (Hindi), low-end Android
 
-text
+
 
 **Scenario:** Rain Tuesday → **₹357 lost** → GigShield pays **₹238** instantly.
 
@@ -31,7 +31,7 @@ text
 3min WhatsApp Signup → ₹45 Mon debit → Auto protection
 Real-time: IMD/CPCB APIs → ZTS>70 → UPI payout
 
-text
+
 
 ---
 
@@ -40,7 +40,7 @@ Formula: P_base(25) × Zone × Season × History × Activity
 Basic: ₹19-35 | Standard: ₹35-60 | Premium: ₹60-95
 Payout: EarningsDNA × 70% × HoursLost
 
-text
+
 
 ---
 
@@ -71,7 +71,7 @@ Admins: React dashboard (analytics/maps)
 ## 🛠 **Tech Stack**
 WhatsApp API | Node.js | React | MySQL | Razorpay | IMD/CPCB APIs
 
-text
+
 
 **4-Week Plan:** Foundation → AI → Triggers → Dashboard
 
@@ -88,13 +88,13 @@ text
 ---
 **Phase 1 Submission: M. Vaishnavi Sai (RA2411003010949)** | Mar 20, 2026
 📄 /LICENSE
-text
+
 MIT License
 Copyright (c) 2026 M. Vaishnavi Sai
 
 Permission is hereby granted... (standard MIT text)
 📄 /.gitignore
-text
+
 node_modules/
 .env
 *.log
@@ -115,7 +115,7 @@ text
 <!-- Paste the background slides HTML from earlier -->
 4. DATA FOLDER (Realistic Samples)
 📄 /data/partners.csv
-text
+
 partner_id,name,platform,city,zone,plan_tier,premium
 P001,Raju Kumar,Blinkit,Hyderabad,Kondapur,Standard,45
 P002,Priya Sharma,Zepto,Bengaluru,Koramangala,Standard,52
@@ -145,7 +145,7 @@ app.get('/api/trigger/kondapur', (req, res) => res.json({zts: 84, payout: 238}))
 
 app.listen(3000, () => console.log('GigShield API @ localhost:3000'));
 📄 /prototype/README.md
-text
+
 ## Run Demo
 cd prototype/backend
 npm install
@@ -164,4 +164,3 @@ GET /api/trigger/:zone → {"zts": 84, "status": "active"}
 - CPCB AQI API  
 - Razorpay UPI
 - WhatsApp Cloud API
-🛠 CREATE IN 15 MINUTES
