@@ -195,7 +195,7 @@ Final Fraud Score based on:
 
 ---
 
-## ⚖️ Fairness Mechanism
+##  Fairness Mechanism
 
 To avoid harming honest users:
 
@@ -221,7 +221,7 @@ Multi-layer validation → fraud blocked
 
 ---
 
-## 📊 Financial Model
+##  Financial Model
 
 * 50K users → ₹11.7 Cr revenue
 * Claims → ₹3.6 Cr
@@ -229,7 +229,7 @@ Multi-layer validation → fraud blocked
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 gigshield/
@@ -243,13 +243,13 @@ gigshield/
 
 ---
 
-## 🚀 Innovations
+## Innovations
 
-* 📱 Platform Outage Insurance
-* 🧬 Earnings DNA
-* 🗺️ Zone Trust Score
-* 🌐 PWA-first approach
-* 📊 Weekly value visibility
+*  Platform Outage Insurance
+*  Earnings DNA
+*  Zone Trust Score
+*  PWA-first approach
+*  Weekly value visibility
 
 ---
 
@@ -261,10 +261,16 @@ gigshield/
 
 ---
 
+ ##  Demo Video  
+
+Watch our complete product walkthrough here:  
+https://www.youtube.com/watch?v=nBOrC-knwFg
+
 ##  Team
 
 **Risk Rangers**
-Built for real-world resilience ⚡
+
+Built for real-world resilience 
 
 ---
 
