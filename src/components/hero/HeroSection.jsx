@@ -1,5 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import heroBg from "../../assets/images/hero-bg.jpg";
+
 export default function HeroSection() {
+  const navigate = useNavigate(); // ✅ FIX
+
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
 
@@ -24,7 +28,7 @@ export default function HeroSection() {
             AI-Powered Parametric Insurance
           </div>
 
-          {/* MAIN HEADING */}
+          {/* HEADING */}
           <h1 className="text-4xl md:text-6xl font-bold leading-tight text-white">
             Income Protection for{" "}
             <span className="text-blue-400">Gig Workers</span>
@@ -41,7 +45,7 @@ export default function HeroSection() {
 
           {/* FEATURES */}
           <div className="flex flex-wrap gap-6 text-sm text-blue-200">
-            <span>⚡ Zero Paperwork</span>
+            <span> Zero Paperwork</span>
             <span>⏱ ~15 Min Payouts</span>
             <span>🛡 IRDAI Compliant</span>
           </div>
@@ -49,7 +53,11 @@ export default function HeroSection() {
           {/* BUTTONS */}
           <div className="flex gap-4 pt-4">
 
-            <button className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-green-400 text-white font-semibold hover:opacity-90 transition">
+            {/* ✅ FIXED BUTTON */}
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-green-400 text-white font-semibold hover:opacity-90 transition"
+            >
               Get Protected →
             </button>
 
@@ -64,7 +72,7 @@ export default function HeroSection() {
 
           </div>
 
-          {/* TRUST LINE */}
+          {/* TRUST */}
           <p className="text-blue-400/70 text-sm pt-4">
             Trusted by gig workers • Powered by AI • Instant UPI payouts
           </p>
