@@ -1,4 +1,4 @@
-import heroBg from "../../assets/images/hero-bg.jpg"; // ✅ make sure name is correct
+import heroBg from "../../assets/images/hero-bg.jpg";
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
