@@ -1,8 +1,8 @@
 import Navbar from "../components/common/Navbar";
 import HeroSection from "../components/hero/HeroSection";
 import About from "../components/about/About";
-import Domains from "../components/Domains/Domains";
-import Events from "../components/Events/Events";
+import Domains from "../components/Phase1/Phase1";
+import Events from "../components/Scenario/Scenario";
 import Teams from "../components/Teams/Teams";
 import Contact from "../components/contact/Contact";
 
