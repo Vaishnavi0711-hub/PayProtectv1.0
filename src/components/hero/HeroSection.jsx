@@ -1,61 +1,63 @@
-import GridBackground from "../ui/GridBackground";
-
+import heroBg from "../../assets/images/hero-bg.jpg"; // ✅ make sure name is correct
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-blue-950 via-slate-900 to-black">
+    <section className="relative min-h-screen w-full overflow-hidden">
 
-     
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0">
+        <img
+          src={heroBg}
+          alt="Gig workers"
+          className="w-full h-full object-cover"
+        />
 
-      <div className="relative z-10 flex min-h-screen items-center justify-center px-6 md:px-12 lg:px-20">
-        <div className="max-w-6xl w-full text-center space-y-10">
+        {/* DARK OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
+      </div>
 
-          {/* BRAND */}
-          <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight"
-            style={{ fontFamily: "'Poppins', sans-serif" }}
-          >
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-blue-600 bg-clip-text text-transparent">
-              GigShield
-            </span>
-          </h1>
+      {/* CONTENT */}
+      <div className="relative z-10 flex items-center justify-start min-h-screen px-6 md:px-12 lg:px-20">
+        <div className="max-w-3xl space-y-6 text-left">
 
-          {/* MAIN TAGLINE */}
-          <h2 className="text-xl md:text-3xl lg:text-4xl font-semibold text-white max-w-4xl mx-auto">
-            AI-Powered Income Insurance for Gig Workers
-          </h2>
-
-          {/* PROBLEM + VALUE */}
-          <p className="text-blue-100 text-base md:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
-            Earn ₹18K–₹24K/month but lose income due to rain, heat, or app crashes?  
-            <span className="text-cyan-300 font-semibold"> GigShield protects your daily earnings.</span>
-          </p>
-
-          {/* KEY HIGHLIGHTS */}
-          <div className="flex flex-wrap justify-center gap-4 text-sm md:text-base">
-            <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400 text-blue-200">
-              ₹45/week coverage
-            </span>
-            <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400 text-blue-200">
-              Up to 70% income protection
-            </span>
-            <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400 text-blue-200">
-              Payout in ~15 mins
-            </span>
-            <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-400 text-blue-200">
-              Works on any phone (PWA)
-            </span>
+          {/* TAG */}
+          <div className="inline-block px-4 py-2 rounded-full bg-blue-500/20 border border-blue-400 text-blue-200 text-sm">
+            AI-Powered Parametric Insurance
           </div>
 
-          {/* CTA BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
+          {/* MAIN HEADING */}
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight text-white">
+            Income Protection for{" "}
+            <span className="text-blue-400">Gig Workers</span>
+          </h1>
 
-           
+          {/* SUBTEXT */}
+          <p className="text-blue-100 text-lg md:text-xl leading-relaxed">
+            Rain, heatwave, or app outage — get up to{" "}
+            <span className="text-cyan-300 font-semibold">
+              70% income replacement
+            </span>{" "}
+            in ~15 minutes. Starting at just ₹19/week.
+          </p>
+
+          {/* FEATURES */}
+          <div className="flex flex-wrap gap-6 text-sm text-blue-200">
+            <span>⚡ Zero Paperwork</span>
+            <span>⏱ ~15 Min Payouts</span>
+            <span>🛡 IRDAI Compliant</span>
+          </div>
+
+          {/* BUTTONS */}
+          <div className="flex gap-4 pt-4">
+
+            <button className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-green-400 text-white font-semibold hover:opacity-90 transition">
+              Get Protected →
+            </button>
 
             <a
               href="https://www.youtube.com/watch?v=nBOrC-knwFg"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-10 py-4 rounded-lg border border-blue-400 text-blue-300 font-semibold hover:bg-blue-500/10 transition"
+              className="px-6 py-3 rounded-lg bg-white/10 border border-white/30 text-white font-semibold hover:bg-white/20 transition"
             >
               Watch Demo 🎥
             </a>
@@ -63,7 +65,7 @@ export default function HeroSection() {
           </div>
 
           {/* TRUST LINE */}
-          <p className="text-blue-400/70 text-sm mt-6">
+          <p className="text-blue-400/70 text-sm pt-4">
             Trusted by gig workers • Powered by AI • Instant UPI payouts
           </p>
 
