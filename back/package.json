@@ -11,12 +11,15 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@bull-board/api": "^6.20.6",
     "@bull-board/express": "^6.20.6",
-    "bullmq": "^5.72.1",
+    "bullmq": "^5.73.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.0",
     "express": "^5.2.1",
     "ioredis": "^5.10.1",
-    "mongoose": "^9.3.3"
+    "mongoose": "^9.3.3",
+    "socket.io": "^4.8.3",
+    "twilio": "^5.13.1"
   }
 }

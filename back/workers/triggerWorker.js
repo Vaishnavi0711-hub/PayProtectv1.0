@@ -1,28 +1,31 @@
 const { Worker } = require("bullmq");
 const connection = require("../config/redis");
 const failedQueue = require("../queue/failedQueue");
+const { fraudQueue } = require("../queue/queue");
+// const Claim = require("../models/Claim"); // Commented out to prevent Mongo crash if disconnected
 
 const worker = new Worker(
   "eventQueue",
   async (job) => {
-    console.log("🔥 Processing:", job.name);
+    if (global.io) global.io.emit("log", `[WORKER 1: Event] Processing Trigger: ${job.name} (Risk: ${job.data.riskProbability})`);
+    
+    // Simulate Claim Creation in MongoDB
+    // await Claim.create({ workerId: job.data.workerId, status: "DRAFT", data: job.data });
+    
+    // Delay for dramatic effect in UI demo
+    await new Promise(r => setTimeout(r, 1500));
 
-    // simulate failure
-    if (Math.random() < 0.2) {
-      throw new Error("Random failure");
-    }
+    if (global.io) global.io.emit("log", `[WORKER 1: Event] Claim Drafted. Offloading to Fraud Queue for vetting.`);
+    
+    // Route to next pipeline queue
+    await fraudQueue.add("FRAUD_CHECK", { ...job.data, claimId: `CLM-${Date.now()}` });
   },
   { connection }
 );
 
-// 🔥 DLQ HANDLER
 worker.on("failed", async (job, err) => {
-  console.log("❌ Job failed:", job.name);
-
-  // move to DLQ
-  await failedQueue.add("FAILED_JOB", {
-    jobName: job.name,
-    data: job.data,
-    error: err.message,
-  });
+  if (global.io) global.io.emit("log", `❌ [WORKER 1: Event] Failed: ${err.message}`);
+  await failedQueue.add("FAILED_JOB", { jobName: job.name, error: err.message });
 });
+
+module.exports = worker;

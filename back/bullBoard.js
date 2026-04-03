@@ -5,12 +5,14 @@ const { ExpressAdapter } = require("@bull-board/express");
 const serverAdapter = new ExpressAdapter();
 serverAdapter.setBasePath("/admin/queues");
 
-const queue = require("./queue/queue");
+const { eventQueue, fraudQueue, payoutQueue } = require("./queue/queue");
 const failedQueue = require("./queue/failedQueue");
 
 createBullBoard({
   queues: [
-    new BullMQAdapter(queue),
+    new BullMQAdapter(eventQueue),
+    new BullMQAdapter(fraudQueue),
+    new BullMQAdapter(payoutQueue),
     new BullMQAdapter(failedQueue),
   ],
   serverAdapter,

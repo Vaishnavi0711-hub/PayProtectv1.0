@@ -5,8 +5,6 @@ import Domains from "../components/Phase1/Phase1";
 import Events from "../components/Scenario/Scenario";
 import Teams from "../components/Teams/Teams";
 import Contact from "../components/contact/Contact";
-import  Register  from "../components/Register/Register";
-
 const Home = () => {
   return (
     <div>
@@ -15,9 +13,7 @@ const Home = () => {
       <div data-section="home">
         <HeroSection />
       </div>
-      <div data-section="register">
-        <Register />
-      </div>
+
       <div data-section="about">
         <About />
       </div>

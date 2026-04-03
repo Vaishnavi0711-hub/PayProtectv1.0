@@ -26,10 +26,21 @@ require("./workers/triggerWorker");
 require("./workers/fraudWorker");
 require("./workers/payoutWorker");
 
+const http = require("http");
+const { Server } = require("socket.io");
+
 app.get("/", (req, res) => {
   res.send("GigShield Backend Running 🚀");
 });
 
-app.listen(4000, () => {
-  console.log("Server running on port 4000");
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: "*" } });
+global.io = io; // Make io globally accessible to push logs from anywhere
+
+io.on("connection", (socket) => {
+  console.log("⚡ Frontend Dashboard connected to Live Logs socket.");
+});
+
+server.listen(4000, () => {
+  console.log("🚀 Server running on port 4000 with WebSockets enabled");
 });

@@ -12,7 +12,7 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.0",
     "express": "^5.2.1",
-    "firebase": "^12.8.0",
+    "firebase": "^12.11.0",
     "framer-motion": "^12.26.1",
     "ioredis": "^5.10.1",
     "lucide-react": "^0.562.0",
@@ -20,7 +20,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router": "^7.13.0",
-    "react-router-dom": "^7.12.0"
+    "react-router-dom": "^7.12.0",
+    "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
     "@types/react": "^19.2.5",
