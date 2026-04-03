@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import heroBg from "../../assets/images/hero-bg.jpg";
 
 export default function HeroSection() {
-  const navigate = useNavigate(); // ✅ FIX
+  const navigate = useNavigate(); 
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
@@ -53,9 +53,9 @@ export default function HeroSection() {
           {/* BUTTONS */}
           <div className="flex gap-4 pt-4">
 
-            {/* ✅ FIXED BUTTON */}
+           
             <button
-              onClick={() => navigate("/dashboard")}
+              onClick={() => navigate("/register")}
               className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-green-400 text-white font-semibold hover:opacity-90 transition"
             >
               Get Protected →

@@ -1,18 +1,27 @@
 const express = require("express");
 const router = express.Router();
-const { publishEvent } = require("../services/eventBus");
+const queue = require("../queue/queue");
 
 router.post("/rain", async (req, res) => {
-  const event = {
-    type: "RAIN",
-    city: req.body.city,
-    intensity: req.body.intensity,
-    timestamp: Date.now()
-  };
+  const { city, intensity } = req.body;
 
-  await publishEvent("TRIGGER_EVENT", event);
+  if (intensity > 50) {
+    await queue.add(
+      "RAIN_EVENT",
+      { city, intensity },
+      {
+        attempts: 3, // 🔥 retry 3 times
+        backoff: {
+          type: "exponential",
+          delay: 2000,
+        },
+      }
+    );
 
-  res.json({ message: "Trigger fired", event });
+    console.log("📤 Event pushed to queue");
+  }
+
+  res.json({ message: "Trigger fired" });
 });
 
-module.exports = router;   // ✅ MUST BE HERE
+module.exports = router;
