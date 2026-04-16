@@ -2,27 +2,55 @@ const { Worker } = require("bullmq");
 const connection = require("../config/redis");
 const failedQueue = require("../queue/failedQueue");
 const { payoutQueue } = require("../queue/queue");
+const { exec } = require("child_process");
+const path = require("path");
 
 const worker = new Worker(
   "fraudQueue",
   async (job) => {
-    if (global.io) global.io.emit("log", `[WORKER 2: Fraud] Vetting Claim ${job.data.claimId} (Worker: ${job.data.workerId || 'Raju'})`);
+    if (global.io) global.io.emit("log", `[WORKER 2: Fraud] Vetting Claim ${job.data.claimId} via XGBoost (Worker: ${job.data.workerId || 'Raju'})`);
     
-    // Simulate Intelligent Fraud Detection steps
-    await new Promise(r => setTimeout(r, 600));
-    if (global.io) global.io.emit("log", `[WORKER 2: Fraud] 🛡️ Location and activity validated against Zomato Platform APIs.`);
-    
-    await new Promise(r => setTimeout(r, 600));
-    if (global.io) global.io.emit("log", `[WORKER 2: Fraud] 🛡️ No duplicate claims found for this shift in Redis cache.`);
+    return new Promise((resolve, reject) => {
+      const scriptPath = path.join(__dirname, "..", "ml", "predict_fraud.py");
+      const payload = {
+        workerId: job.data.workerId,
+        intensity: job.data.rainfall !== undefined ? job.data.rainfall : 65
+      };
+      
+      const jsonPayload = JSON.stringify(payload).replace(/"/g, '\\"');
+      
+      exec(`python "${scriptPath}" "${jsonPayload}"`, async (error, stdout, stderr) => {
+        if (error) {
+           const errMsg = `🚨 XGBoost Execution Error: ${error.message}`;
+           if (global.io) global.io.emit("log", `❌ [WORKER 2: Fraud] ${errMsg}`);
+           return reject(new Error(errMsg));
+        }
 
-    await new Promise(r => setTimeout(r, 600));
+        try {
+          const results = JSON.parse(stdout);
+          const res = Array.isArray(results) ? results[0] : results;
 
-    // Mock Anomaly Detection Engine
-    if (job.data.rainfall > 300) throw new Error("Anomalous Weather Data Detected! Claim Flagged.");
-    
-    if (global.io) global.io.emit("log", `[WORKER 2: Fraud] ✅ Claim Vetted & Verified. Offloading to Payout Engine.`);
-    
-    await payoutQueue.add("EXECUTE_PAYOUT", { ...job.data, amount: 500 });
+          if (res.error) {
+             return reject(new Error(`XGBoost Error: ${res.error}`));
+          }
+
+          if (res.is_fraud) {
+             const fraudMsg = `Anomalous Claim Detected! XGBoost Fraud Prob: ${(res.fraud_probability*100).toFixed(1)}%`;
+             if (global.io) global.io.emit("log", `[WORKER 2: Fraud] ❌ ${fraudMsg}. Payout Blocked.`);
+             return reject(new Error(fraudMsg));
+          }
+
+          if (global.io) global.io.emit("log", `[WORKER 2: Fraud] ✅ Claim Vetted by AI (Prob: ${(res.fraud_probability*100).toFixed(1)}%). Offloading to Payout Engine.`);
+          
+          await payoutQueue.add("EXECUTE_PAYOUT", { ...job.data, amount: job.data.payoutAmount || 250 });
+          resolve();
+
+        } catch (parseError) {
+          if (global.io) global.io.emit("log", `❌ [WORKER 2: Fraud] Failed to parse AI output.`);
+          reject(parseError);
+        }
+      });
+    });
   },
   { connection }
 );

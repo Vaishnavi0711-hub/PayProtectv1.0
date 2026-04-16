@@ -334,14 +334,20 @@ const PlansTab = () => (
   </div>
 );
 
-const ProfileTab = () => (
+const ProfileTab = ({ userProfile, setUserProfile }) => {
+  const handleSave = () => {
+    localStorage.setItem("userProfile", JSON.stringify(userProfile));
+    alert("Profile configurations saved.");
+  };
+
+  return (
   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-2xl">
     <h2 className="text-2xl font-bold text-slate-800 mb-6">Edit Profile</h2>
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
       <div className="flex items-center gap-6 mb-8 pb-8 border-b border-slate-100">
-        <div className="w-20 h-20 rounded-full bg-[#16b39c] text-white flex items-center justify-center text-3xl font-bold shadow-md cursor-pointer hover:bg-[#129985] transition-colors">R</div>
+        <div className="w-20 h-20 rounded-full bg-[#16b39c] text-white flex items-center justify-center text-3xl font-bold shadow-md cursor-pointer hover:bg-[#129985] transition-colors">{userProfile.name?.charAt(0).toUpperCase() || "U"}</div>
         <div>
-          <h3 className="text-2xl font-bold text-slate-800">Raju</h3>
+          <h3 className="text-2xl font-bold text-slate-800">{userProfile.name}</h3>
           <p className="text-[#16b39c] font-medium text-sm cursor-pointer hover:underline mt-1">Change Profile Picture</p>
         </div>
       </div>
@@ -349,7 +355,7 @@ const ProfileTab = () => (
         <div className="grid grid-cols-2 gap-6">
           <div>
             <label className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block">First Name</label>
-            <input type="text" defaultValue="Raju" className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] shadow-sm" />
+            <input type="text" value={userProfile.name || ""} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] shadow-sm" />
           </div>
           <div>
             <label className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block">Last Name</label>
@@ -362,24 +368,31 @@ const ProfileTab = () => (
         </div>
         <div>
           <label className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block">Linked UPI ID</label>
-          <input type="text" defaultValue="raju.delivery@paytm" className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] shadow-sm" />
+          <input type="text" value={userProfile.upiId || ""} onChange={e => setUserProfile({...userProfile, upiId: e.target.value})} className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] shadow-sm" />
         </div>
         <div>
           <label className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 block">Connected Platform API</label>
-          <select className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] bg-white shadow-sm">
+          <select value={userProfile.platform || ""} onChange={e => setUserProfile({...userProfile, platform: e.target.value})} className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-800 font-medium focus:outline-none focus:border-[#16b39c] focus:ring-1 focus:ring-[#16b39c] bg-white shadow-sm">
              <option>Blinkit</option>
              <option>Zomato Fleet</option>
              <option>Swiggy</option>
              <option>Uber Moto</option>
+             <option>Zomato</option>
+             <option>Uber</option>
+             <option>Zepto</option>
           </select>
         </div>
-        <button className="w-full bg-[#16b39c] text-white font-bold py-3.5 rounded-xl hover:bg-[#129985] transition-colors mt-6 shadow-md border border-teal-600">
+        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-slate-100">
+          <input type="checkbox" checked={userProfile.isAdmin || false} onChange={e => setUserProfile({...userProfile, isAdmin: e.target.checked})} className="w-5 h-5 accent-[#16b39c] cursor-pointer" />
+          <label className="text-sm font-bold text-slate-700">Enable Insurer (Admin) Mode</label>
+        </div>
+        <button onClick={handleSave} className="w-full bg-[#16b39c] text-white font-bold py-3.5 rounded-xl hover:bg-[#129985] transition-colors mt-6 shadow-md border border-teal-600">
           Save Configuration
         </button>
       </div>
     </div>
   </div>
-);
+)};
 
 const SettingsTab = () => (
   <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-2xl">
@@ -410,6 +423,99 @@ const SettingsTab = () => (
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("Home");
+  const [userProfile, setUserProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem("userProfile");
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return { name: "Raju", platform: "Blinkit", upiId: "raju@paytm", isAdmin: false };
+  });
+
+  const AdminDashboardTab = () => {
+    const [stats, setStats] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+      const fetchAdminStats = async () => {
+        try {
+          const res = await fetch("http://localhost:4000/admin/dashboard");
+          const data = await res.json();
+          setStats(data);
+          setLoading(false);
+        } catch (error) {
+          console.error("Failed to fetch admin stats.");
+          setLoading(false);
+        }
+      };
+      
+      fetchAdminStats();
+      const interval = setInterval(fetchAdminStats, 5000); // Live poll every 5s
+      return () => clearInterval(interval);
+    }, []);
+
+    if (loading || !stats) {
+       return <div className="p-8 text-center text-slate-500 font-bold animate-pulse">Loading live ledger data...</div>;
+    }
+
+    return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+        <LayoutDashboard className="text-[#16b39c]" /> Insurer Admin Dashboard
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+          <TrendingUp className="w-24 h-24 absolute -bottom-4 -right-4 text-emerald-50 opacity-50" />
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">Live Loss Ratio</h3>
+          <p className="text-4xl font-black text-[#16b39c] mb-2">{stats.currentLossRatio}%</p>
+          <p className="text-[12px] text-slate-600 font-medium bg-slate-50 inline-block px-2 py-1 rounded">
+            Total Premiums Collected: ₹{stats.totalPremiums.toLocaleString()} | Claims Paid: ₹{stats.claimsPaid.toLocaleString()}
+          </p>
+        </div>
+        <div className="bg-slate-900 rounded-2xl border border-slate-700 shadow-sm p-6 text-white relative overflow-hidden">
+          <CloudLightning className="w-24 h-24 absolute -bottom-4 -right-4 text-slate-800 opacity-50" />
+          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Next Week Disruptions</h3>
+          <p className="text-3xl font-black text-rose-400 mb-2">{stats.nextWeekProb}% Prob</p>
+          <p className="text-[12px] text-slate-300 font-medium">
+            AI Predicts heavy monsoons. Estimated liability: <span className="text-white font-bold">₹{stats.liability.toLocaleString()}</span>
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <h3 className="font-bold text-slate-800 mb-4">AI Predictive Anomalies</h3>
+            <ul className="space-y-3">
+               {stats.anomalies.map((anom, i) => (
+                   <li key={i} className={`flex justify-between items-center p-3 rounded-lg border ${anom.severity === 'HIGH' ? 'bg-rose-50 border-rose-100' : 'bg-slate-50 border-slate-100'}`}>
+                     <span className={`${anom.severity === 'HIGH' ? 'text-rose-700' : 'text-slate-700'} text-sm ${anom.severity === 'HIGH' ? 'font-bold' : 'font-medium'} tracking-tight`}>{anom.title}</span>
+                     <span className={`${anom.severity === 'HIGH' ? 'text-rose-500' : 'text-slate-500'} font-black`}>{anom.severity}</span>
+                   </li>
+               ))}
+            </ul>
+          </div>
+          
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col h-full max-h-80">
+            <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2"><CreditCard className="w-5 h-5 text-[#16b39c]" /> Live Claims Ledger</h3>
+            <div className="overflow-y-auto flex-1 pr-2 space-y-2">
+                {stats.ledger && stats.ledger.length > 0 ? stats.ledger.map((entry, i) => (
+                    <div key={i} className="flex justify-between items-center p-2.5 border-b border-slate-100 text-sm">
+                        <div>
+                            <p className="font-bold text-slate-700">{entry.worker}</p>
+                            <p className="text-[10px] text-slate-400 font-mono">TX: {entry.id}</p>
+                        </div>
+                        <div className="text-right">
+                           <p className="font-bold text-[#16b39c]">₹{entry.amount}</p>
+                           <p className="text-[10px] text-slate-400">{new Date(entry.date).toLocaleTimeString()}</p>
+                        </div>
+                    </div>
+                )) : (
+                    <p className="text-xs text-slate-400 italic">Listening for incoming Stripe settlements...</p>
+                )}
+            </div>
+          </div>
+      </div>
+    </div>
+    );
+  };
 
   // Live Telemetry Simulation
   const [rainfall, setRainfall] = useState(4.2);
@@ -423,7 +529,7 @@ export default function Dashboard() {
   
   // Notification State
   const [notifications, setNotifications] = useState([
-     { id: "init-1", title: "Welcome back, Raju. Your coverage is active.", time: "System Login", read: true }
+     { id: "init-1", title: `Welcome back, ${userProfile.name}. Your coverage is active.`, time: "System Login", read: true }
   ]);
   const [showNotifications, setShowNotifications] = useState(false);
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -510,7 +616,7 @@ export default function Dashboard() {
           rainfall: currentRain,
           wind: currentWind,
           aqi: currentAqi,
-          workerId: "WKR-RAJU-99X"
+          workerId: `WKR-${userProfile.name.toUpperCase()}-99X`
         }),
       }).catch(err => console.log("Backend offline or not reachable."));
 
@@ -534,7 +640,7 @@ export default function Dashboard() {
          rainfall: 120.5,
          wind: 65,
          aqi: 220,
-         workerId: "WKR-RAJU-99X"
+         workerId: `WKR-${userProfile.name.toUpperCase()}-99X`
        }),
      }).catch(err => console.log(err));
   };
@@ -547,6 +653,10 @@ export default function Dashboard() {
     { name: "Plans", icon: <CreditCard className="w-[18px] h-[18px]" /> },
     { name: "System Terminal", icon: <Terminal className="w-[18px] h-[18px]" /> },
   ];
+
+  if (userProfile.isAdmin) {
+    sidebarLinks.push({ name: "Admin View", icon: <LayoutDashboard className="w-[18px] h-[18px]" /> });
+  }
 
   const prefLinks = [
     { name: "Profile", icon: <User className="w-[18px] h-[18px]" /> },
@@ -724,11 +834,11 @@ export default function Dashboard() {
             <div className="h-6 w-[1px] bg-slate-200 mx-1"></div>
             <div className="flex items-center gap-3 cursor-pointer">
               <div className="text-right">
-                <p className="text-[13px] font-semibold text-slate-800 leading-tight">Raju</p>
-                <p className="text-[11px] text-slate-500">Gig Worker Plan</p>
+                <p className="text-[13px] font-semibold text-slate-800 leading-tight">{userProfile.name}</p>
+                <p className="text-[11px] text-slate-500">{userProfile.platform} Plan</p>
               </div>
               <div className="w-8 h-8 rounded-full bg-[#16b39c] text-white flex items-center justify-center text-xs font-bold shadow-sm">
-                R
+                {userProfile.name?.charAt(0).toUpperCase() || "U"}
               </div>
             </div>
           </div>
@@ -744,7 +854,7 @@ export default function Dashboard() {
                 <div className="flex items-center justify-between mb-8">
               <div>
                 <h1 className="text-[24px] font-bold text-slate-800 tracking-tight flex items-center gap-2">
-                  Good Morning, Raju <span className="text-2xl">👋</span>
+                  Good Morning, {userProfile.name} <span className="text-2xl">👋</span>
                 </h1>
                 <p className="text-[14px] text-slate-500 mt-1">
                   Your income protection is fully active for your current shift zone.
@@ -762,7 +872,7 @@ export default function Dashboard() {
                 <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
                 
                 <div className="flex justify-between items-start mb-4 relative z-10">
-                  <p className="text-[13px] text-teal-50 font-medium">Protected Income</p>
+                  <p className="text-[13px] text-teal-50 font-medium">Earnings Protected</p>
                   <Shield className="w-4 h-4 text-teal-100 opacity-80" />
                 </div>
                 <div className="relative">
@@ -777,7 +887,7 @@ export default function Dashboard() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-semibold relative z-10">
                    <div className="w-1.5 h-1.5 bg-green-300 rounded-full animate-pulse"></div>
-                   Active Policy
+                   Active weekly coverage
                 </div>
               </div>
 
@@ -949,8 +1059,9 @@ export default function Dashboard() {
             {activeTab === "Risk & Weather" && <RiskWeatherTab />}
             {activeTab === "Claims" && <ClaimsTab claims={claims} />}
             {activeTab === "Plans" && <PlansTab />}
-            {activeTab === "Profile" && <ProfileTab />}
+            {activeTab === "Profile" && <ProfileTab userProfile={userProfile} setUserProfile={setUserProfile} />}
             {activeTab === "Settings" && <SettingsTab />}
+            {activeTab === "Admin View" && userProfile.isAdmin && <AdminDashboardTab />}
 
           </div>
         </main>

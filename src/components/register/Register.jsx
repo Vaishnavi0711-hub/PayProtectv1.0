@@ -10,6 +10,9 @@ export default function AuthPage() {
   const [password, setPassword] = useState(""); // Optionally keeping for login via normal email
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [message, setMessage] = useState(null);
+  const [name, setName] = useState("Raju");
+  const [platform, setPlatform] = useState("Blinkit");
+  const [upiId, setUpiId] = useState("");
   
   const navigate = useNavigate();
   const inputRefs = useRef([]);
@@ -311,8 +314,22 @@ export default function AuthPage() {
               
               <div className="space-y-6 mb-8">
                 <div>
+                  <label className="block text-[13px] font-semibold text-slate-700 mb-2">Full Name</label>
+                  <input 
+                    type="text" 
+                    placeholder="Enter your name" 
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-4 py-3.5 outline-none text-slate-800 placeholder-slate-400 text-[15px] bg-[#f8fafc] border border-slate-100 rounded-xl focus:border-[#2563eb] focus:bg-white shadow-sm transition-colors" 
+                  />
+                </div>
+
+                <div>
                   <label className="block text-[13px] font-semibold text-slate-700 mb-2">Platform</label>
-                  <select className="w-full px-4 py-3.5 outline-none text-slate-800 text-[15px] border border-slate-200 rounded-xl focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] bg-white appearance-none relative shadow-sm">
+                  <select 
+                    value={platform}
+                    onChange={(e) => setPlatform(e.target.value)}
+                    className="w-full px-4 py-3.5 outline-none text-slate-800 text-[15px] border border-slate-200 rounded-xl focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] bg-white appearance-none relative shadow-sm">
                     <option>Blinkit</option>
                     <option>Zomato</option>
                     <option>Swiggy</option>
@@ -326,6 +343,8 @@ export default function AuthPage() {
                   <input 
                     type="text" 
                     placeholder="yourname@paytm" 
+                    value={upiId}
+                    onChange={(e) => setUpiId(e.target.value)}
                     className="w-full px-4 py-3.5 outline-none text-slate-800 placeholder-slate-400 text-[15px] bg-[#f8fafc] border border-slate-100 rounded-xl focus:border-[#2563eb] focus:bg-white shadow-sm transition-colors" 
                   />
                   <p className="text-[12px] text-slate-400 mt-2">For instant payouts</p>
@@ -333,7 +352,10 @@ export default function AuthPage() {
               </div>
 
               <button 
-                onClick={() => navigate("/dashboard")}
+                onClick={() => {
+                  localStorage.setItem("userProfile", JSON.stringify({ name: name || "Raju", platform, upiId }));
+                  navigate("/dashboard");
+                }}
                 className="w-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold py-3.5 rounded-xl transition-colors duration-200 shadow-md shadow-blue-500/20"
               >
                 Continue

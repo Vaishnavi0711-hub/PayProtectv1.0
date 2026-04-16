@@ -14,6 +14,19 @@ app.use(express.json());
 // DB
 connectDB();
 
+// ADMIN IN-MEMORY STORAGE (Hackathon fallback for disconnected Mongo)
+global.adminStats = {
+  totalPremiums: 1245600,
+  claimsPaid: 533100,
+  nextWeekProb: 86,
+  liability: 150000,
+  anomalies: [
+    { title: "Fraud Spike Detected: GPS Spoofing in Zone 4 (Anna Nagar)", severity: "HIGH" },
+    { title: "Claim Volume Forecast: +25% next 72 hrs.", severity: "WARN" }
+  ],
+  ledger: []
+};
+
 // ROUTES
 app.use("/admin/queues", serverAdapter.getRouter());
 app.use("/auth", require("./routes/auth"));
@@ -21,10 +34,13 @@ app.use("/user", require("./routes/user"));
 app.use("/policy", require("./routes/policy"));
 app.use("/trigger", require("./routes/trigger"));
 app.use("/monitor", require("./routes/monitor"));
+app.use("/admin/api", require("./routes/admin")); // Moved to /admin/api to not route-conflict with /admin/queues
+
 // START WORKERS (instead of services)
 require("./workers/triggerWorker");
 require("./workers/fraudWorker");
 require("./workers/payoutWorker");
+require("./workers/cronMonitor"); // Auto-Trigger API polling
 
 const http = require("http");
 const { Server } = require("socket.io");
